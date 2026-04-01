@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Detection & Gender Classification</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Face Analysis Studio</h1>
+            <p>Upload an image to detect faces and classify gender using DeepFace.</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-box" id="dropZone">
+                    <input type="file" id="imageInput" accept="image/*" class="file-input">
+                    <label for="imageInput" class="upload-label">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Choose an image or drag & drop</span>
+                        <span class="file-name" id="fileName">No file chosen</span>
+                    </label>
+                </div>
+                <button id="submitBtn" class="btn-primary" disabled>Analyze Image</button>
+            </div>
+
+            <div class="results-section">
+                <div class="status-bar">
+                    <div id="loadingIndicator" class="loading hidden">
+                        <div class="spinner"></div>
+                        <span>Processing with DeepFace...</span>
+                    </div>
+                    <div id="resultSummary" class="summary hidden">
+                        <!-- Summary injected via JS -->
+                    </div>
+                    <div id="errorMessage" class="error hidden">
+                        <!-- Error message injected via JS -->
+                    </div>
+                </div>
+
+                <div class="preview-container">
+                    <div class="canvas-wrapper">
+                        <!-- Image and Canvas overlap -->
+                        <img id="imagePreview" src="" alt="Preview" class="hidden">
+                        <canvas id="resultCanvas" class="hidden"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
